@@ -2,151 +2,1028 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css"
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="A simple, private day planner for scheduling your work day from 9 AM to 7 PM. Entries autosave in your browser."
     />
+    <!-- Add to Home Screen -->
+    <meta name="theme-color" content="#4f46e5" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Day Planner" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link
-      rel="stylesheet"
-      href="https://use.fontawesome.com/releases/v5.8.1/css/all.css"
-      integrity="sha384-50oBUHEmvpQ+1lW4y57PTFmhCaXp0ML5d60M1M7uH2+nqUivzIebhndOJK28anvf"
-      crossorigin="anonymous"
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect x='4' y='8' width='56' height='52' rx='10' fill='%234f46e5'/%3E%3Crect x='4' y='8' width='56' height='14' rx='7' fill='%23312e81'/%3E%3Crect x='16' y='2' width='6' height='14' rx='3' fill='%23f59e0b'/%3E%3Crect x='42' y='2' width='6' height='14' rx='3' fill='%23f59e0b'/%3E%3Ccircle cx='20' cy='34' r='4' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23fbbf24'/%3E%3Ccircle cx='44' cy='34' r='4' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='47' r='4' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='47' r='4' fill='%23ffffff'/%3E%3C/svg%3E"
     />
-    <link
-      href="https://fonts.googleapis.com/css?family=Open+Sans&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="style.css" />
     <title>Work Day Scheduler</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #eef0f7;
+        --bg-glow: #dcd8ff;
+        --surface: #ffffff;
+        --ink: #1b2036;
+        --muted: #4b5170;
+        --border: #d4d8ea;
+        --accent: #4f46e5;
+        --accent-strong: #3730a3;
+        --accent-soft: #e6e4ff;
+        --amber: #b45309;
+        --past-bg: #ececf1;
+        --past-ink: #55596e;
+        --present-bg: #fff3e0;
+        --present-border: #d97706;
+        --future-bg: #e7f6ec;
+        --future-border: #2f855a;
+        --danger: #b42318;
+        --danger-bg: #fef3f2;
+        --focus: #2563eb;
+        --shadow: 0 10px 30px rgba(31, 27, 99, 0.1);
+        --radius: 18px;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #11131f;
+          --bg-glow: #26224d;
+          --surface: #1c1f30;
+          --ink: #f2f3fa;
+          --muted: #b9bdda;
+          --border: #383d5c;
+          --accent: #a5b4fc;
+          --accent-strong: #c7d2fe;
+          --accent-soft: #2b2a52;
+          --amber: #fbbf24;
+          --past-bg: #232636;
+          --past-ink: #a7abc2;
+          --present-bg: #3a2c17;
+          --present-border: #f59e0b;
+          --future-bg: #173326;
+          --future-border: #4ade80;
+          --danger: #fda29b;
+          --danger-bg: #3a1d1a;
+          --focus: #93c5fd;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 1rem;
+        line-height: 1.5;
+        color: var(--ink);
+        background:
+          radial-gradient(60rem 30rem at 50% -10rem, var(--bg-glow), transparent 70%),
+          var(--bg);
+      }
+
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -4rem;
+        z-index: 20;
+        padding: 0.6rem 1rem;
+        border-radius: 0 0 12px 12px;
+        background: var(--accent-strong);
+        color: #fff;
+        font-weight: 700;
+        transition: top 0.2s ease;
+      }
+
+      .skip-link:focus {
+        top: 0;
+      }
+
+      .wrap {
+        width: min(56rem, 100% - 2rem);
+        margin-inline: auto;
+        padding: 1.25rem 0 3rem;
+      }
+
+      /* ---------- Header ---------- */
+      .hero {
+        padding: clamp(1.5rem, 5vw, 2.75rem);
+        border-radius: calc(var(--radius) + 8px);
+        color: #fff;
+        background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        margin: 0 0 0.35rem;
+        font-size: 0.8rem;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #c7d2fe;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(2rem, 7vw, 3.25rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+
+      .tagline {
+        margin: 0.6rem 0 1.4rem;
+        max-width: 34rem;
+        color: #e0e7ff;
+        font-size: clamp(1rem, 3vw, 1.15rem);
+      }
+
+      .clock-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        align-items: center;
+      }
+
+      .clock-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin: 0;
+        padding: 0.5rem 0.9rem;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.14);
+        font-weight: 650;
+      }
+
+      .clock-pill time {
+        font-variant-numeric: tabular-nums;
+      }
+
+      .day-status {
+        margin: 0;
+        color: #e0e7ff;
+        font-weight: 600;
+      }
+
+      /* ---------- Toolbar / progress ---------- */
+      .toolbar {
+        position: sticky;
+        top: 0.75rem;
+        z-index: 10;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.9rem 1.25rem;
+        align-items: center;
+        margin-top: 1.25rem;
+        padding: 1rem 1.1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+      }
+
+      .progress-box {
+        flex: 1 1 14rem;
+        min-width: 0;
+      }
+
+      .progress-label {
+        display: flex;
+        justify-content: space-between;
+        gap: 1rem;
+        margin-bottom: 0.4rem;
+        font-size: 0.92rem;
+        font-weight: 700;
+      }
+
+      .progress-label .count {
+        color: var(--muted);
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .progress-track {
+        height: 0.65rem;
+        overflow: hidden;
+        border-radius: 999px;
+        background: var(--accent-soft);
+      }
+
+      .progress-fill {
+        height: 100%;
+        width: 0%;
+        border-radius: inherit;
+        background: linear-gradient(90deg, var(--accent), #7c3aed);
+        transition: width 0.45s ease;
+      }
+
+      .saved-status {
+        flex: 1 1 10rem;
+        margin: 0;
+        min-height: 1.5em;
+        color: var(--muted);
+        font-size: 0.92rem;
+        font-weight: 600;
+      }
+
+      .saved-status .check {
+        color: var(--future-border);
+        font-weight: 800;
+      }
+
+      .toolbar-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.6rem;
+        margin-left: auto;
+      }
+
+      button {
+        font: inherit;
+        font-weight: 700;
+        cursor: pointer;
+        border-radius: 999px;
+        padding: 0.6rem 1.1rem;
+        border: 2px solid transparent;
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #fff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .btn-primary {
+          color: #17142e;
+        }
+      }
+
+      .btn-primary:hover {
+        background: var(--accent-strong);
+      }
+
+      .btn-danger {
+        background: transparent;
+        border-color: var(--danger);
+        color: var(--danger);
+      }
+
+      .btn-danger:hover {
+        background: var(--danger-bg);
+      }
+
+      /* ---------- Schedule ---------- */
+      .schedule {
+        display: grid;
+        gap: 0.85rem;
+        margin-top: 1.25rem;
+        padding: 0;
+        list-style: none;
+      }
+
+      .time-block {
+        position: relative;
+        display: grid;
+        grid-template-columns: 4.4rem 1fr;
+        gap: 0.35rem 0.9rem;
+        padding: 1rem 1.1rem 1rem 0.9rem;
+        border: 1.5px solid var(--border);
+        border-left: 6px solid var(--border);
+        border-radius: var(--radius);
+        background: var(--surface);
+        box-shadow: 0 4px 16px rgba(31, 27, 99, 0.06);
+        transition: border-color 0.3s ease, background-color 0.3s ease;
+      }
+
+      .time-block.past {
+        background: var(--past-bg);
+        border-left-color: var(--past-ink);
+      }
+
+      .time-block.present {
+        background: var(--present-bg);
+        border-color: var(--present-border);
+        border-left-color: var(--present-border);
+        box-shadow: 0 8px 24px rgba(217, 119, 6, 0.22);
+      }
+
+      .time-block.future {
+        background: var(--future-bg);
+        border-left-color: var(--future-border);
+      }
+
+      .hour-label {
+        grid-row: 1 / span 2;
+        padding-top: 0.15rem;
+        text-align: right;
+      }
+
+      .hour-label .hour {
+        display: block;
+        font-size: 1.05rem;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+      }
+
+      .past .hour {
+        color: var(--past-ink);
+      }
+
+      .badge {
+        display: inline-block;
+        margin-top: 0.35rem;
+        padding: 0.08rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        background: var(--accent-soft);
+        color: var(--accent-strong);
+      }
+
+      .past .badge {
+        background: transparent;
+        border: 1px solid var(--past-ink);
+        color: var(--past-ink);
+      }
+
+      .present .badge {
+        background: var(--present-border);
+        color: #fff;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .present .badge {
+          color: #2a1c05;
+        }
+      }
+
+      .future .badge {
+        background: transparent;
+        border: 1px solid var(--future-border);
+        color: var(--future-border);
+      }
+
+      .entry-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        min-height: 1.4rem;
+      }
+
+      .entry-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--muted);
+      }
+
+      .past .entry-label {
+        color: var(--past-ink);
+      }
+
+      .saved-tick {
+        font-size: 0.82rem;
+        font-weight: 800;
+        color: var(--future-border);
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+
+      .time-block.just-saved .saved-tick {
+        opacity: 1;
+      }
+
+      textarea {
+        width: 100%;
+        min-height: 3.4rem;
+        padding: 0.65rem 0.8rem;
+        border: 1.5px solid var(--border);
+        border-radius: 12px;
+        background: var(--surface);
+        color: var(--ink);
+        font: inherit;
+        line-height: 1.45;
+        resize: vertical;
+      }
+
+      .past textarea {
+        color: var(--past-ink);
+      }
+
+      textarea::placeholder {
+        color: var(--muted);
+        opacity: 0.85;
+      }
+
+      /* "Now" line inside the current hour block */
+      .now-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+        pointer-events: none;
+        transform: translateY(-50%);
+      }
+
+      .time-block.present .now-line {
+        display: flex;
+      }
+
+      .now-line::after {
+        content: "";
+        flex: 1;
+        height: 2px;
+        background: var(--present-border);
+      }
+
+      .now-line .now-tag {
+        margin-left: 0.55rem;
+        padding: 0.05rem 0.55rem;
+        border-radius: 999px;
+        background: var(--present-border);
+        color: #fff;
+        font-size: 0.72rem;
+        font-weight: 800;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        .now-line .now-tag {
+          color: #2a1c05;
+        }
+      }
+
+      /* ---------- Focus & footer ---------- */
+      :focus-visible {
+        outline: 3px solid var(--focus);
+        outline-offset: 2px;
+      }
+
+      footer {
+        margin-top: 1.75rem;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      footer p {
+        margin: 0.25rem 0;
+      }
+
+      @media (max-width: 30rem) {
+        .time-block {
+          grid-template-columns: 3.6rem 1fr;
+          padding: 0.85rem 0.85rem 0.85rem 0.6rem;
+        }
+
+        .hour-label .hour {
+          font-size: 0.95rem;
+        }
+
+        .toolbar {
+          top: 0.5rem;
+        }
+
+        .toolbar-actions {
+          margin-left: 0;
+          width: 100%;
+        }
+
+        .toolbar-actions button {
+          flex: 1;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+
+      @media print {
+        .toolbar-actions,
+        .skip-link {
+          display: none;
+        }
+
+        .toolbar {
+          position: static;
+          box-shadow: none;
+        }
+
+        body {
+          background: #fff;
+        }
+      }
+    </style>
   </head>
 
   <body>
-    <header class="p-5 mb-4 border-5 border-bottom border-dark text-center">
-      <h1 class="display-3">Work Day Scheduler</h1>
-      <p class="lead">A simple calendar app for scheduling your work day</p>
-      <p id="currentDay" class="lead"></p>
-      <p id="currentTime" class="lead"></p>
-      <p id="currentHour" class="lead"></p>
-  
-    </header>
-    <div class="container-lg px-5">
-      <!-- Use class for "past", "present", and "future" to apply styles to the
-        time-block divs accordingly. The javascript will need to do this by
-        adding/removing these classes on each div by comparing the hour in the
-        id to the current hour. The html provided below is meant to be an example
-        demonstrating how the css provided can be leveraged to create the
-        desired layout and colors. The html below should be removed or updated
-        in the finished product. Remember to delete this comment once the
-        code is implemented.
-        -->
+    <a class="skip-link" href="#schedule">Skip to today's schedule</a>
 
-      <!-- Example of a past time block. The "past" class adds a gray background color. -->
-      <div id="hour-9" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">9AM</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+    <div class="wrap">
+      <header class="hero">
+        <p class="eyebrow">9 AM – 7 PM · Autosaves as you type</p>
+        <h1>Work Day Scheduler</h1>
+        <p class="tagline">A simple calendar app for scheduling your work day, one hour at a time.</p>
+        <div class="clock-row">
+          <p class="clock-pill"><span aria-hidden="true">📅</span> <span id="currentDay">Today</span></p>
+          <p class="clock-pill"><span aria-hidden="true">🕐</span> <time id="currentTime">--:--</time></p>
+          <p class="day-status" id="dayStatus"></p>
+        </div>
+      </header>
 
-      <!-- Example of a a present time block. The "present" class adds a red background color. -->
-      <div id="hour-10" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">10AM</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+      <main>
+        <section class="toolbar" aria-label="Day summary and actions">
+          <div class="progress-box">
+            <div class="progress-label">
+              <span id="progressText">0% planned</span>
+              <span class="count" id="progressCount">0 of 11 hours filled</span>
+            </div>
+            <div
+              class="progress-track"
+              role="progressbar"
+              id="progressBar"
+              aria-label="Share of hours with an entry"
+              aria-valuemin="0"
+              aria-valuemax="100"
+              aria-valuenow="0"
+            >
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
 
-      <!-- Example of a future time block. The "future" class adds a green background color. -->
-      <div id="hour-11" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">11AM</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+          <p class="saved-status" id="savedStatus" role="status" aria-live="polite"></p>
 
-      <div id="hour-12" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">1200</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+          <div class="toolbar-actions">
+            <button type="button" class="btn-primary" id="jumpToNow">Jump to now</button>
+            <button type="button" class="btn-danger" id="clearDay">Clear day</button>
+          </div>
+        </section>
 
-      <div id="hour-13" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">1300</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+        <ol class="schedule" id="schedule" aria-label="Today's schedule, 9 AM to 7 PM">
+          <li>
+            <article class="time-block" id="hour-9" data-hour="9">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">9 AM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-9">Plan for 9 AM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-9" rows="2" placeholder="Add a plan for 9 AM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+          <li>
+            <article class="time-block" id="hour-10" data-hour="10">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">10 AM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-10">Plan for 10 AM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-10" rows="2" placeholder="Add a plan for 10 AM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+          <li>
+            <article class="time-block" id="hour-11" data-hour="11">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">11 AM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-11">Plan for 11 AM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-11" rows="2" placeholder="Add a plan for 11 AM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+          <li>
+            <article class="time-block" id="hour-12" data-hour="12">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">12 PM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-12">Plan for 12 PM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-12" rows="2" placeholder="Add a plan for 12 PM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+          <li>
+            <article class="time-block" id="hour-13" data-hour="13">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">1 PM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-13">Plan for 1 PM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-13" rows="2" placeholder="Add a plan for 1 PM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+          <li>
+            <article class="time-block" id="hour-14" data-hour="14">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">2 PM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-14">Plan for 2 PM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-14" rows="2" placeholder="Add a plan for 2 PM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+          <li>
+            <article class="time-block" id="hour-15" data-hour="15">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">3 PM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-15">Plan for 3 PM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-15" rows="2" placeholder="Add a plan for 3 PM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+          <li>
+            <article class="time-block" id="hour-16" data-hour="16">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">4 PM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-16">Plan for 4 PM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-16" rows="2" placeholder="Add a plan for 4 PM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+          <li>
+            <article class="time-block" id="hour-17" data-hour="17">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">5 PM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-17">Plan for 5 PM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-17" rows="2" placeholder="Add a plan for 5 PM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+          <li>
+            <article class="time-block" id="hour-18" data-hour="18">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">6 PM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-18">Plan for 6 PM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-18" rows="2" placeholder="Add a plan for 6 PM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+          <li>
+            <article class="time-block" id="hour-19" data-hour="19">
+              <div class="now-line" aria-hidden="true"><span class="now-tag">Now</span></div>
+              <div class="hour-label">
+                <span class="hour">7 PM</span>
+                <span class="badge">Upcoming</span>
+              </div>
+              <div class="entry-head">
+                <label class="entry-label" for="entry-19">Plan for 7 PM</label>
+                <span class="saved-tick" aria-hidden="true">✓ Saved</span>
+              </div>
+              <textarea id="entry-19" rows="2" placeholder="Add a plan for 7 PM…" autocomplete="off"></textarea>
+            </article>
+          </li>
+        </ol>
+      </main>
 
-      <div id="hour-14" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">1400</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+      <footer>
+        <p>Entries autosave in this browser, separately for each day — no account, nothing leaves your device.</p>
+        <p>Tip: add this page to your home screen for one-tap access.</p>
+      </footer>
+    </div>
 
-      <div id="hour-15" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">1500</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+    <noscript>
+      <p style="text-align: center; padding: 1rem">
+        This planner needs JavaScript enabled to save your entries and show the current time.
+      </p>
+    </noscript>
 
-      <div id="hour-16" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">1600</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+    <script>
+      (function () {
+        "use strict";
 
-      <div id="hour-17" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">1700</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+        var FIRST_HOUR = 9;
+        var LAST_HOUR = 19;
+        var blocks = Array.prototype.slice.call(document.querySelectorAll(".time-block"));
+        var currentDayEl = document.getElementById("currentDay");
+        var currentTimeEl = document.getElementById("currentTime");
+        var dayStatusEl = document.getElementById("dayStatus");
+        var savedStatusEl = document.getElementById("savedStatus");
+        var progressTextEl = document.getElementById("progressText");
+        var progressCountEl = document.getElementById("progressCount");
+        var progressBarEl = document.getElementById("progressBar");
+        var progressFillEl = document.getElementById("progressFill");
 
-      <div id="hour-18" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">1800</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+        var dateFormat = new Intl.DateTimeFormat(undefined, {
+          weekday: "long",
+          month: "long",
+          day: "numeric",
+          year: "numeric"
+        });
+        var timeFormat = new Intl.DateTimeFormat(undefined, {
+          hour: "numeric",
+          minute: "2-digit"
+        });
 
-      <div id="hour-19" class="row time-block">
-        <div class="col-2 col-md-1 hour text-center py-3">1900</div>
-        <textarea class="col-8 col-md-10 description" rows="3"> </textarea>
-        <button class="btn saveBtn col-2 col-md-1" aria-label="save">
-          <i class="fas fa-save" aria-hidden="true"></i>
-        </button>
-      </div>
+        function pad2(n) {
+          return (n < 10 ? "0" : "") + n;
+        }
 
-      
+        // Local calendar date, e.g. "2026-12-21" (not UTC, so the day rolls
+        // over at local midnight).
+        function dateKeyFor(date) {
+          return date.getFullYear() + "-" + pad2(date.getMonth() + 1) + "-" + pad2(date.getDate());
+        }
 
-      
-    
-    
-    
-    
-      <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
-    <script
-      src="https://cdn.jsdelivr.net/npm/dayjs@1.11.3/dayjs.min.js"
-      integrity="sha256-iu/zLUB+QgISXBLCW/mcDi/rnf4m4uEDO0wauy76x7U="
-      crossorigin="anonymous"
-    ></script>
+        function storageKey(hour, dateKey) {
+          return "scheduler:" + dateKey + ":hour-" + hour;
+        }
 
-    <script src="script.js"></script>
+        function legacyKey(hour) {
+          return "hour-" + hour;
+        }
+
+        function hourLabel(hour) {
+          if (hour === 12) return "12 PM";
+          if (hour < 12) return hour + " AM";
+          return hour - 12 + " PM";
+        }
+
+        var currentDateKey = dateKeyFor(new Date());
+        var pendingTimers = {};
+        var tickTimer = null;
+
+        function setSavedStatus(message, isError) {
+          savedStatusEl.textContent = "";
+          if (!isError) {
+            var check = document.createElement("span");
+            check.className = "check";
+            check.setAttribute("aria-hidden", "true");
+            check.textContent = "✓ ";
+            savedStatusEl.appendChild(check);
+          }
+          savedStatusEl.appendChild(document.createTextNode(message));
+        }
+
+        function updateProgress() {
+          var filled = 0;
+          blocks.forEach(function (block) {
+            if (block.querySelector("textarea").value.trim() !== "") filled += 1;
+          });
+          var percent = Math.round((filled / blocks.length) * 100);
+          progressTextEl.textContent = percent + "% planned";
+          progressCountEl.textContent = filled + " of " + blocks.length + " hours filled";
+          progressBarEl.setAttribute("aria-valuenow", String(percent));
+          progressFillEl.style.width = percent + "%";
+        }
+
+        function saveBlock(block, announce) {
+          var hour = Number(block.getAttribute("data-hour"));
+          var value = block.querySelector("textarea").value;
+          try {
+            if (value.trim() === "") {
+              window.localStorage.removeItem(storageKey(hour, currentDateKey));
+            } else {
+              window.localStorage.setItem(storageKey(hour, currentDateKey), value);
+            }
+            // The entry now lives under today's date-aware key (or was
+            // cleared), so the legacy key must not resurrect it later.
+            window.localStorage.removeItem(legacyKey(hour));
+          } catch (err) {
+            setSavedStatus("Could not save — browser storage is unavailable.", true);
+            return;
+          }
+          updateProgress();
+          if (announce) {
+            block.classList.add("just-saved");
+            window.setTimeout(function () {
+              block.classList.remove("just-saved");
+            }, 1800);
+            setSavedStatus("Saved " + hourLabel(hour) + " at " + timeFormat.format(new Date()) + ".");
+          }
+        }
+
+        function flushPending() {
+          Object.keys(pendingTimers).forEach(function (hour) {
+            window.clearTimeout(pendingTimers[hour]);
+            delete pendingTimers[hour];
+            var block = document.getElementById("hour-" + hour);
+            if (block) saveBlock(block, false);
+          });
+        }
+
+        function loadDay() {
+          blocks.forEach(function (block) {
+            var hour = Number(block.getAttribute("data-hour"));
+            var textarea = block.querySelector("textarea");
+            var value = null;
+            try {
+              value = window.localStorage.getItem(storageKey(hour, currentDateKey));
+              if (value === null) {
+                // Fall back to the original version's undated keys so entries
+                // saved there are not lost; migrate them to today's key.
+                var legacy = window.localStorage.getItem(legacyKey(hour));
+                if (legacy !== null && legacy.trim() !== "") {
+                  value = legacy;
+                  window.localStorage.setItem(storageKey(hour, currentDateKey), legacy);
+                  window.localStorage.removeItem(legacyKey(hour));
+                }
+              }
+            } catch (err) {
+              value = null;
+            }
+            textarea.value = value === null ? "" : value;
+          });
+          updateProgress();
+        }
+
+        function updateClockAndStates() {
+          var now = new Date();
+          var todayKey = dateKeyFor(now);
+
+          if (todayKey !== currentDateKey) {
+            // Midnight passed while the page was open: save anything pending
+            // under the old day, then start the new day fresh.
+            flushPending();
+            currentDateKey = todayKey;
+            loadDay();
+            setSavedStatus("A new day has started — showing " + dateFormat.format(now) + ".");
+          }
+
+          currentDayEl.textContent = dateFormat.format(now);
+          currentTimeEl.textContent = timeFormat.format(now);
+          currentTimeEl.setAttribute("datetime", now.toISOString());
+
+          var currentHour = now.getHours();
+          blocks.forEach(function (block) {
+            var hour = Number(block.getAttribute("data-hour"));
+            var state = hour < currentHour ? "past" : hour === currentHour ? "present" : "future";
+            block.classList.remove("past", "present", "future");
+            block.classList.add(state);
+            block.querySelector(".badge").textContent =
+              state === "past" ? "Past" : state === "present" ? "Now" : "Upcoming";
+            if (state === "present") {
+              block.setAttribute("aria-current", "time");
+              // Position the "now" line through the current hour.
+              block.querySelector(".now-line").style.top = (now.getMinutes() / 60) * 100 + "%";
+            } else {
+              block.removeAttribute("aria-current");
+            }
+          });
+
+          if (currentHour < FIRST_HOUR) {
+            dayStatusEl.textContent = "Your workday starts at " + hourLabel(FIRST_HOUR) + ".";
+          } else if (currentHour > LAST_HOUR) {
+            dayStatusEl.textContent = "Workday complete — nice work. 🎉";
+          } else {
+            var remaining = LAST_HOUR - currentHour;
+            dayStatusEl.textContent =
+              "You're in the " + hourLabel(currentHour) + " hour" +
+              (remaining > 0
+                ? " · " + remaining + (remaining === 1 ? " hour" : " hours") + " left after this one."
+                : " · last hour of the day.");
+          }
+        }
+
+        function scheduleNextTick() {
+          var now = new Date();
+          var msToNextMinute = 60000 - (now.getSeconds() * 1000 + now.getMilliseconds()) + 50;
+          window.clearTimeout(tickTimer);
+          tickTimer = window.setTimeout(function () {
+            updateClockAndStates();
+            scheduleNextTick();
+          }, msToNextMinute);
+        }
+
+        blocks.forEach(function (block) {
+          var hour = block.getAttribute("data-hour");
+          var textarea = block.querySelector("textarea");
+
+          textarea.addEventListener("input", function () {
+            updateProgress();
+            window.clearTimeout(pendingTimers[hour]);
+            pendingTimers[hour] = window.setTimeout(function () {
+              delete pendingTimers[hour];
+              saveBlock(block, true);
+            }, 350);
+          });
+
+          textarea.addEventListener("blur", function () {
+            if (pendingTimers[hour]) {
+              window.clearTimeout(pendingTimers[hour]);
+              delete pendingTimers[hour];
+              saveBlock(block, true);
+            }
+          });
+        });
+
+        document.getElementById("clearDay").addEventListener("click", function () {
+          var confirmed = window.confirm(
+            "Clear all entries for " + dateFormat.format(new Date()) + "? This cannot be undone."
+          );
+          if (!confirmed) return;
+          Object.keys(pendingTimers).forEach(function (hour) {
+            window.clearTimeout(pendingTimers[hour]);
+            delete pendingTimers[hour];
+          });
+          blocks.forEach(function (block) {
+            var hour = Number(block.getAttribute("data-hour"));
+            block.querySelector("textarea").value = "";
+            try {
+              window.localStorage.removeItem(storageKey(hour, currentDateKey));
+              window.localStorage.removeItem(legacyKey(hour));
+            } catch (err) {
+              /* storage unavailable; the on-screen clear still applies */
+            }
+          });
+          updateProgress();
+          setSavedStatus("Day cleared.");
+          document.getElementById("entry-" + FIRST_HOUR).focus();
+        });
+
+        document.getElementById("jumpToNow").addEventListener("click", function () {
+          var now = new Date();
+          var targetHour = Math.min(Math.max(now.getHours(), FIRST_HOUR), LAST_HOUR);
+          var target = document.getElementById("hour-" + targetHour);
+          var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+          target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+          target.querySelector("textarea").focus({ preventScroll: true });
+        });
+
+        document.addEventListener("visibilitychange", function () {
+          if (!document.hidden) {
+            updateClockAndStates();
+            scheduleNextTick();
+          }
+        });
+
+        window.addEventListener("beforeunload", flushPending);
+
+        loadDay();
+        updateClockAndStates();
+        scheduleNextTick();
+      })();
+    </script>
   </body>
 </html>
