@@ -8,64 +8,64 @@
       content="A simple, private day planner for scheduling your work day from 9 AM to 7 PM. Entries autosave in your browser."
     />
     <!-- Add to Home Screen -->
-    <meta name="theme-color" content="#4f46e5" />
+    <meta name="theme-color" content="#990000" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="Day Planner" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <link
       rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect x='4' y='8' width='56' height='52' rx='10' fill='%234f46e5'/%3E%3Crect x='4' y='8' width='56' height='14' rx='7' fill='%23312e81'/%3E%3Crect x='16' y='2' width='6' height='14' rx='3' fill='%23f59e0b'/%3E%3Crect x='42' y='2' width='6' height='14' rx='3' fill='%23f59e0b'/%3E%3Ccircle cx='20' cy='34' r='4' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23fbbf24'/%3E%3Ccircle cx='44' cy='34' r='4' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='47' r='4' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='47' r='4' fill='%23ffffff'/%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg' viewBox='0 0 64 64'%3E%3Crect x='4' y='8' width='56' height='52' rx='10' fill='%23990000'/%3E%3Crect x='4' y='8' width='56' height='14' rx='7' fill='%23660000'/%3E%3Crect x='16' y='2' width='6' height='14' rx='3' fill='%23ffcc00'/%3E%3Crect x='42' y='2' width='6' height='14' rx='3' fill='%23ffcc00'/%3E%3Ccircle cx='20' cy='34' r='4' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='34' r='4' fill='%23ffcc00'/%3E%3Ccircle cx='44' cy='34' r='4' fill='%23ffffff'/%3E%3Ccircle cx='20' cy='47' r='4' fill='%23ffffff'/%3E%3Ccircle cx='32' cy='47' r='4' fill='%23ffffff'/%3E%3C/svg%3E"
     />
     <title>Work Day Scheduler</title>
     <style>
       :root {
         color-scheme: light;
-        --bg: #eef0f7;
-        --bg-glow: #dcd8ff;
+        --bg: #faf6ee;
+        --bg-glow: #f3dfae;
         --surface: #ffffff;
-        --ink: #1b2036;
-        --muted: #4b5170;
-        --border: #d4d8ea;
-        --accent: #4f46e5;
-        --accent-strong: #3730a3;
-        --accent-soft: #e6e4ff;
-        --amber: #b45309;
-        --past-bg: #ececf1;
-        --past-ink: #55596e;
-        --present-bg: #fff3e0;
-        --present-border: #d97706;
-        --future-bg: #e7f6ec;
-        --future-border: #2f855a;
+        --ink: #2b1410;
+        --muted: #6b4a3f;
+        --border: #e3d3bd;
+        --accent: #990000;
+        --accent-strong: #730000;
+        --accent-soft: #f7e3c2;
+        --amber: #8a6d00;
+        --past-bg: #f1ece4;
+        --past-ink: #7a6a5f;
+        --present-bg: #fff6d6;
+        --present-border: #b8860b;
+        --future-bg: #fdf1f1;
+        --future-border: #990000;
         --danger: #b42318;
         --danger-bg: #fef3f2;
-        --focus: #2563eb;
-        --shadow: 0 10px 30px rgba(31, 27, 99, 0.1);
+        --focus: #990000;
+        --shadow: 0 10px 30px rgba(102, 0, 0, 0.14);
         --radius: 18px;
       }
 
       @media (prefers-color-scheme: dark) {
         :root {
           color-scheme: dark;
-          --bg: #11131f;
-          --bg-glow: #26224d;
-          --surface: #1c1f30;
-          --ink: #f2f3fa;
-          --muted: #b9bdda;
-          --border: #383d5c;
-          --accent: #a5b4fc;
-          --accent-strong: #c7d2fe;
-          --accent-soft: #2b2a52;
-          --amber: #fbbf24;
-          --past-bg: #232636;
-          --past-ink: #a7abc2;
-          --present-bg: #3a2c17;
-          --present-border: #f59e0b;
-          --future-bg: #173326;
-          --future-border: #4ade80;
+          --bg: #1a0d0d;
+          --bg-glow: #4d1414;
+          --surface: #2a1717;
+          --ink: #fdf6ec;
+          --muted: #e0c9a8;
+          --border: #5c3535;
+          --accent: #ffcc00;
+          --accent-strong: #ffe27a;
+          --accent-soft: #4d2a14;
+          --amber: #ffcc00;
+          --past-bg: #241818;
+          --past-ink: #b8a08e;
+          --present-bg: #453311;
+          --present-border: #ffcc00;
+          --future-bg: #381414;
+          --future-border: #ff8a8a;
           --danger: #fda29b;
           --danger-bg: #3a1d1a;
-          --focus: #93c5fd;
+          --focus: #ffcc00;
           --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
         }
       }
@@ -118,7 +118,7 @@
         padding: clamp(1.5rem, 5vw, 2.75rem);
         border-radius: calc(var(--radius) + 8px);
         color: #fff;
-        background: linear-gradient(135deg, #312e81 0%, #4f46e5 55%, #7c3aed 100%);
+        background: linear-gradient(135deg, #660000 0%, #990000 55%, #b3122e 100%); border-bottom: 6px solid #ffcc00;
         box-shadow: var(--shadow);
       }
 
@@ -128,7 +128,7 @@
         font-weight: 700;
         letter-spacing: 0.14em;
         text-transform: uppercase;
-        color: #c7d2fe;
+        color: #ffcc00;
       }
 
       h1 {
@@ -141,7 +141,7 @@
       .tagline {
         margin: 0.6rem 0 1.4rem;
         max-width: 34rem;
-        color: #e0e7ff;
+        color: #ffeec2;
         font-size: clamp(1rem, 3vw, 1.15rem);
       }
 
@@ -170,7 +170,7 @@
 
       .day-status {
         margin: 0;
-        color: #e0e7ff;
+        color: #ffeec2;
         font-weight: 600;
       }
 
@@ -222,7 +222,7 @@
         height: 100%;
         width: 0%;
         border-radius: inherit;
-        background: linear-gradient(90deg, var(--accent), #7c3aed);
+        background: linear-gradient(90deg, #990000, #ffcc00);
         transition: width 0.45s ease;
       }
 
@@ -252,7 +252,7 @@
         font-weight: 700;
         cursor: pointer;
         border-radius: 999px;
-        padding: 0.6rem 1.1rem;
+        padding: 0.75rem 1.25rem; min-height: 3rem;
         border: 2px solid transparent;
         transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
       }
@@ -268,7 +268,7 @@
 
       @media (prefers-color-scheme: dark) {
         .btn-primary {
-          color: #17142e;
+          color: #4d0000;
         }
       }
 
@@ -305,7 +305,7 @@
         border-left: 6px solid var(--border);
         border-radius: var(--radius);
         background: var(--surface);
-        box-shadow: 0 4px 16px rgba(31, 27, 99, 0.06);
+        box-shadow: 0 4px 16px rgba(102, 0, 0, 0.08);
         transition: border-color 0.3s ease, background-color 0.3s ease;
       }
 
@@ -318,7 +318,7 @@
         background: var(--present-bg);
         border-color: var(--present-border);
         border-left-color: var(--present-border);
-        box-shadow: 0 8px 24px rgba(217, 119, 6, 0.22);
+        box-shadow: 0 8px 24px rgba(255, 204, 0, 0.35);
       }
 
       .time-block.future {
@@ -370,7 +370,7 @@
 
       @media (prefers-color-scheme: dark) {
         .present .badge {
-          color: #2a1c05;
+          color: #4d3300;
         }
       }
 
@@ -412,15 +412,50 @@
 
       textarea {
         width: 100%;
-        min-height: 3.4rem;
-        padding: 0.65rem 0.8rem;
-        border: 1.5px solid var(--border);
-        border-radius: 12px;
+        min-height: 4.25rem;
+        padding: 0.85rem 1rem;
+        border: 2px solid var(--border);
+        border-radius: 14px;
         background: var(--surface);
         color: var(--ink);
         font: inherit;
-        line-height: 1.45;
+        font-size: 1rem; /* 16px: prevents iPhone Safari zoom on tap */
+        line-height: 1.55;
         resize: vertical;
+        -webkit-appearance: none;
+        appearance: none;
+        caret-color: #990000;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      }
+
+      textarea:hover {
+        border-color: #c9a86a;
+      }
+
+      textarea:focus {
+        outline: none;
+        border-color: #990000;
+        background: #fffdf7;
+        box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.55), 0 6px 18px rgba(153, 0, 0, 0.12);
+      }
+
+      @media (prefers-color-scheme: dark) {
+        textarea:focus {
+          border-color: #ffcc00;
+          background: #33201a;
+          box-shadow: 0 0 0 4px rgba(153, 0, 0, 0.65), 0 6px 18px rgba(0, 0, 0, 0.35);
+        }
+      }
+
+      .time-block:focus-within {
+        border-color: #990000;
+      }
+
+      .entry-hint {
+        grid-column: 2;
+        margin: 0.15rem 0 0;
+        font-size: 0.8rem;
+        color: var(--muted);
       }
 
       .past textarea {
@@ -470,7 +505,7 @@
 
       @media (prefers-color-scheme: dark) {
         .now-line .now-tag {
-          color: #2a1c05;
+          color: #4d3300;
         }
       }
 
@@ -551,7 +586,7 @@
 
     <div class="wrap">
       <header class="hero">
-        <p class="eyebrow">9 AM – 7 PM · Autosaves as you type</p>
+        <p class="eyebrow">Fight On! ✌️ · 9 AM – 7 PM · Autosaves as you type</p>
         <h1>Work Day Scheduler</h1>
         <p class="tagline">A simple calendar app for scheduling your work day, one hour at a time.</p>
         <div class="clock-row">
@@ -589,6 +624,7 @@
           </div>
         </section>
 
+        <p class="entry-hint" id="entry-hint" style="margin:1rem 0 0">Tap any entry box and type — it autosaves as you go, no save button needed.</p>
         <ol class="schedule" id="schedule" aria-label="Today's schedule, 9 AM to 7 PM">
           <li>
             <article class="time-block" id="hour-9" data-hour="9">
@@ -601,7 +637,7 @@
                 <label class="entry-label" for="entry-9">Plan for 9 AM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-9" rows="2" placeholder="Add a plan for 9 AM…" autocomplete="off"></textarea>
+              <textarea id="entry-9" rows="3" placeholder="Tap here and type your plan for 9 AM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
           <li>
@@ -615,7 +651,7 @@
                 <label class="entry-label" for="entry-10">Plan for 10 AM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-10" rows="2" placeholder="Add a plan for 10 AM…" autocomplete="off"></textarea>
+              <textarea id="entry-10" rows="3" placeholder="Tap here and type your plan for 10 AM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
           <li>
@@ -629,7 +665,7 @@
                 <label class="entry-label" for="entry-11">Plan for 11 AM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-11" rows="2" placeholder="Add a plan for 11 AM…" autocomplete="off"></textarea>
+              <textarea id="entry-11" rows="3" placeholder="Tap here and type your plan for 11 AM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
           <li>
@@ -643,7 +679,7 @@
                 <label class="entry-label" for="entry-12">Plan for 12 PM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-12" rows="2" placeholder="Add a plan for 12 PM…" autocomplete="off"></textarea>
+              <textarea id="entry-12" rows="3" placeholder="Tap here and type your plan for 12 PM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
           <li>
@@ -657,7 +693,7 @@
                 <label class="entry-label" for="entry-13">Plan for 1 PM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-13" rows="2" placeholder="Add a plan for 1 PM…" autocomplete="off"></textarea>
+              <textarea id="entry-13" rows="3" placeholder="Tap here and type your plan for 1 PM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
           <li>
@@ -671,7 +707,7 @@
                 <label class="entry-label" for="entry-14">Plan for 2 PM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-14" rows="2" placeholder="Add a plan for 2 PM…" autocomplete="off"></textarea>
+              <textarea id="entry-14" rows="3" placeholder="Tap here and type your plan for 2 PM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
           <li>
@@ -685,7 +721,7 @@
                 <label class="entry-label" for="entry-15">Plan for 3 PM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-15" rows="2" placeholder="Add a plan for 3 PM…" autocomplete="off"></textarea>
+              <textarea id="entry-15" rows="3" placeholder="Tap here and type your plan for 3 PM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
           <li>
@@ -699,7 +735,7 @@
                 <label class="entry-label" for="entry-16">Plan for 4 PM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-16" rows="2" placeholder="Add a plan for 4 PM…" autocomplete="off"></textarea>
+              <textarea id="entry-16" rows="3" placeholder="Tap here and type your plan for 4 PM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
           <li>
@@ -713,7 +749,7 @@
                 <label class="entry-label" for="entry-17">Plan for 5 PM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-17" rows="2" placeholder="Add a plan for 5 PM…" autocomplete="off"></textarea>
+              <textarea id="entry-17" rows="3" placeholder="Tap here and type your plan for 5 PM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
           <li>
@@ -727,7 +763,7 @@
                 <label class="entry-label" for="entry-18">Plan for 6 PM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-18" rows="2" placeholder="Add a plan for 6 PM…" autocomplete="off"></textarea>
+              <textarea id="entry-18" rows="3" placeholder="Tap here and type your plan for 6 PM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
           <li>
@@ -741,7 +777,7 @@
                 <label class="entry-label" for="entry-19">Plan for 7 PM</label>
                 <span class="saved-tick" aria-hidden="true">✓ Saved</span>
               </div>
-              <textarea id="entry-19" rows="2" placeholder="Add a plan for 7 PM…" autocomplete="off"></textarea>
+              <textarea id="entry-19" rows="3" placeholder="Tap here and type your plan for 7 PM…" autocomplete="off" autocapitalize="sentences" spellcheck="true" aria-describedby="entry-hint"></textarea>
             </article>
           </li>
         </ol>
@@ -750,6 +786,7 @@
       <footer>
         <p>Entries autosave in this browser, separately for each day — no account, nothing leaves your device.</p>
         <p>Tip: add this page to your home screen for one-tap access.</p>
+        <p style="font-weight:800;color:#990000">Fight On! ✌️</p>
       </footer>
     </div>
 
@@ -826,6 +863,11 @@
           savedStatusEl.appendChild(document.createTextNode(message));
         }
 
+        function autoGrow(textarea) {
+          textarea.style.height = "auto";
+          textarea.style.height = Math.max(textarea.scrollHeight, 68) + "px";
+        }
+
         function updateProgress() {
           var filled = 0;
           blocks.forEach(function (block) {
@@ -894,6 +936,7 @@
               value = null;
             }
             textarea.value = value === null ? "" : value;
+            autoGrow(textarea);
           });
           updateProgress();
         }
@@ -961,6 +1004,7 @@
           var textarea = block.querySelector("textarea");
 
           textarea.addEventListener("input", function () {
+            autoGrow(textarea);
             updateProgress();
             window.clearTimeout(pendingTimers[hour]);
             pendingTimers[hour] = window.setTimeout(function () {
@@ -990,6 +1034,7 @@
           blocks.forEach(function (block) {
             var hour = Number(block.getAttribute("data-hour"));
             block.querySelector("textarea").value = "";
+            autoGrow(block.querySelector("textarea"));
             try {
               window.localStorage.removeItem(storageKey(hour, currentDateKey));
               window.localStorage.removeItem(legacyKey(hour));
