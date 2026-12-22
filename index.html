@@ -42,6 +42,10 @@
         --focus: #990000;
         --shadow: 0 10px 30px rgba(102, 0, 0, 0.14);
         --radius: 18px;
+        --card: #ffffff;
+        --card-ink: #2b1410;
+        --card-muted: #6b4a3f;
+        --card-border: #e3d3bd;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -185,9 +189,10 @@
         align-items: center;
         margin-top: 1.25rem;
         padding: 1rem 1.1rem;
-        border: 1px solid var(--border);
+        border: 1px solid var(--card-border);
         border-radius: var(--radius);
-        background: var(--surface);
+        background: var(--card);
+        color: var(--card-ink);
         box-shadow: var(--shadow);
       }
 
@@ -206,7 +211,7 @@
       }
 
       .progress-label .count {
-        color: var(--muted);
+        color: var(--card-muted);
         font-weight: 600;
         white-space: nowrap;
       }
@@ -215,7 +220,7 @@
         height: 0.65rem;
         overflow: hidden;
         border-radius: 999px;
-        background: var(--accent-soft);
+        background: #f1e4cc;
       }
 
       .progress-fill {
@@ -230,13 +235,13 @@
         flex: 1 1 10rem;
         margin: 0;
         min-height: 1.5em;
-        color: var(--muted);
+        color: var(--card-muted);
         font-size: 0.92rem;
         font-weight: 600;
       }
 
       .saved-status .check {
-        color: var(--future-border);
+        color: #990000;
         font-weight: 800;
       }
 
@@ -277,13 +282,13 @@
       }
 
       .btn-danger {
-        background: transparent;
-        border-color: var(--danger);
-        color: var(--danger);
+        background: #ffffff;
+        border-color: #b42318;
+        color: #b42318;
       }
 
       .btn-danger:hover {
-        background: var(--danger-bg);
+        background: #fef3f2;
       }
 
       /* ---------- Schedule ---------- */
@@ -301,29 +306,30 @@
         grid-template-columns: 4.4rem 1fr;
         gap: 0.35rem 0.9rem;
         padding: 1rem 1.1rem 1rem 0.9rem;
-        border: 1.5px solid var(--border);
-        border-left: 6px solid var(--border);
+        border: 1.5px solid var(--card-border);
+        border-left: 6px solid var(--card-border);
         border-radius: var(--radius);
-        background: var(--surface);
+        background: var(--card);
+        color: var(--card-ink);
         box-shadow: 0 4px 16px rgba(102, 0, 0, 0.08);
         transition: border-color 0.3s ease, background-color 0.3s ease;
       }
 
       .time-block.past {
-        background: var(--past-bg);
-        border-left-color: var(--past-ink);
+        background: #ffffff;
+        border-left-color: #b8a08e;
       }
 
       .time-block.present {
-        background: var(--present-bg);
-        border-color: var(--present-border);
-        border-left-color: var(--present-border);
+        background: #ffffff;
+        border-color: #b8860b;
+        border-left-color: #ffcc00;
         box-shadow: 0 8px 24px rgba(255, 204, 0, 0.35);
       }
 
       .time-block.future {
-        background: var(--future-bg);
-        border-left-color: var(--future-border);
+        background: #ffffff;
+        border-left-color: #990000;
       }
 
       .hour-label {
@@ -341,7 +347,7 @@
       }
 
       .past .hour {
-        color: var(--past-ink);
+        color: #7a6a5f;
       }
 
       .badge {
@@ -353,19 +359,19 @@
         font-weight: 800;
         letter-spacing: 0.06em;
         text-transform: uppercase;
-        background: var(--accent-soft);
-        color: var(--accent-strong);
+        background: #f7e3c2;
+        color: #730000;
       }
 
       .past .badge {
         background: transparent;
-        border: 1px solid var(--past-ink);
-        color: var(--past-ink);
+        border: 1px solid #b8a08e;
+        color: #7a6a5f;
       }
 
       .present .badge {
-        background: var(--present-border);
-        color: #fff;
+        background: #ffcc00;
+        color: #4d3300;
       }
 
       @media (prefers-color-scheme: dark) {
@@ -376,8 +382,8 @@
 
       .future .badge {
         background: transparent;
-        border: 1px solid var(--future-border);
-        color: var(--future-border);
+        border: 1px solid #990000;
+        color: #990000;
       }
 
       .entry-head {
@@ -391,17 +397,17 @@
       .entry-label {
         font-size: 0.85rem;
         font-weight: 700;
-        color: var(--muted);
+        color: var(--card-muted);
       }
 
       .past .entry-label {
-        color: var(--past-ink);
+        color: #7a6a5f;
       }
 
       .saved-tick {
         font-size: 0.82rem;
         font-weight: 800;
-        color: var(--future-border);
+        color: #990000;
         opacity: 0;
         transition: opacity 0.25s ease;
       }
@@ -414,10 +420,10 @@
         width: 100%;
         min-height: 4.25rem;
         padding: 0.85rem 1rem;
-        border: 2px solid var(--border);
+        border: 2px solid #d8c7ae;
         border-radius: 14px;
-        background: var(--surface);
-        color: var(--ink);
+        background: #ffffff;
+        color: #2b1410;
         font: inherit;
         font-size: 1rem; /* 16px: prevents iPhone Safari zoom on tap */
         line-height: 1.55;
@@ -435,15 +441,16 @@
       textarea:focus {
         outline: none;
         border-color: #990000;
-        background: #fffdf7;
+        background: #ffffff;
         box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.55), 0 6px 18px rgba(153, 0, 0, 0.12);
       }
 
       @media (prefers-color-scheme: dark) {
         textarea:focus {
-          border-color: #ffcc00;
-          background: #33201a;
-          box-shadow: 0 0 0 4px rgba(153, 0, 0, 0.65), 0 6px 18px rgba(0, 0, 0, 0.35);
+          border-color: #990000;
+          background: #ffffff;
+          color: #2b1410;
+          box-shadow: 0 0 0 4px rgba(255, 204, 0, 0.55), 0 6px 18px rgba(153, 0, 0, 0.12);
         }
       }
 
@@ -459,12 +466,13 @@
       }
 
       .past textarea {
-        color: var(--past-ink);
+        background: #ffffff;
+        color: #5f4a3f;
       }
 
       textarea::placeholder {
-        color: var(--muted);
-        opacity: 0.85;
+        color: #8a6f5f;
+        opacity: 1;
       }
 
       /* "Now" line inside the current hour block */
